@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - CampusFind</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5fc;
+            color: #263449;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(120deg, #101d3a, #174ea6);
+            padding: 20px 7%;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 18px;
+        }
+
+        header a:hover {
+            color: #b9d5ff;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            color: #174ea6;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+        }
+
+        /* PROFILE CARD */
+        .profile-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #174ea6, #638ef0);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .profile-details h2 {
+            color: #174ea6;
+            margin-bottom: 12px;
+        }
+
+        .profile-details p {
+            margin: 8px 0;
+            color: #526176;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATISTICS */
+        .stats-heading {
+            margin-bottom: 18px;
+            color: #174ea6;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card .emoji {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #174ea6;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* QUICK LINKS */
+        .quick-links {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .quick-links h2 {
+            color: #174ea6;
+            margin-bottom: 18px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .action-buttons a {
+            background: #174ea6;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .action-buttons a:hover {
+            background: #103777;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+            background: #101d3a;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h2>🔎 CampusFind</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- PROFILE CONTENT -->
+    <main class="container">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your CampusFind account and view your activity.</p>
+        </div>
+
+        <!-- STUDENT DETAILS -->
+        <section class="profile-card">
+
+            <div class="profile-avatar" id="profileAvatar">
+                S
+            </div>
+
+            <div class="profile-details">
+
+                <h2 id="studentName">Student Name</h2>
+
+                <p>
+                    <strong>📧 Email:</strong>
+                    <span id="studentEmail"></span>
+                </p>
+
+                <p>
+                    <strong>🎓 Account:</strong>
+                    CampusFind Student
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT STATISTICS -->
+        <h2 class="stats-heading">My Activity Overview</h2>
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="emoji">📦</div>
+                <h2 id="totalCount">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="emoji">🔴</div>
+                <h2 id="lostCount">0</h2>
+                <p>Lost Items</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="emoji">🟢</div>
+                <h2 id="foundCount">0</h2>
+                <p>Found Items</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="emoji">✅</div>
+                <h2 id="returnedCount">0</h2>
+                <p>Returned Items</p>
+            </div>
+
+        </section>
+
+        <!-- QUICK LINKS -->
+        <section class="quick-links">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-buttons">
+
+                <a href="dashboard.html">📊 My Dashboard</a>
+
+                <a href="report-lost.html">Report Lost Item</a>
+
+                <a href="report-found.html">Report Found Item</a>
+
+                <a href="index.html">Find Items</a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 CampusFind. All Rights Reserved.</p>
+    </footer>
+
+    <!-- PROFILE JAVASCRIPT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Get logged-in student
+            const loggedInUser =
+                sessionStorage.getItem("campusLoggedInUser");
+
+            if (!loggedInUser) {
+                alert("Please login to view your profile.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            let user;
+
+            try {
+                user = JSON.parse(loggedInUser);
+
+                if (!user || !user.email) {
+                    throw new Error("Invalid user session");
+                }
+
+            } catch (error) {
+                sessionStorage.removeItem("campusLoggedInUser");
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Display student details
+            const name = user.name || "Student";
+
+            document.getElementById("studentName").textContent = name;
+
+            document.getElementById("studentEmail").textContent =
+                user.email;
+
+            document.getElementById("profileAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+            // Get all reports
+            let reports = [];
+
+            try {
+                reports = JSON.parse(
+                    localStorage.getItem("campusItems")
+                ) || [];
+
+                if (!Array.isArray(reports)) {
+                    reports = [];
+                }
+
+            } catch (error) {
+                reports = [];
+            }
+
+            // Show only this student's reports
+            const myReports = reports.filter(function (item) {
+                return item.email &&
+                    item.email.toLowerCase() ===
+                    user.email.toLowerCase();
+            });
+
+            // Calculate statistics
+            const total = myReports.length;
+
+            const lost = myReports.filter(function (item) {
+                return item.status === "Lost";
+            }).length;
+
+            const found = myReports.filter(function (item) {
+                return item.status === "Found";
+            }).length;
+
+            const returned = myReports.filter(function (item) {
+                return item.status === "Returned";
+            }).length;
+
+            // Display statistics
+            document.getElementById("totalCount").textContent = total;
+
+            document.getElementById("lostCount").textContent = lost;
+
+            document.getElementById("foundCount").textContent = found;
+
+            document.getElementById("returnedCount").textContent =
+                returned;
+
+        });
+
+    </script>
+
+</body>
+</html>

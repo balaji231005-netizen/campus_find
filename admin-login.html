@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - CampusFind</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #101d3a, #174ea6);
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .admin-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #174ea6;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #174ea6;
+            box-shadow: 0 0 5px rgba(23,78,166,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #103777;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #174ea6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="admin-icon">🔐</div>
+
+        <h1>Admin Login</h1>
+
+        <p class="subtitle">
+            Welcome to CampusFind Administration
+        </p>
+
+        <form id="adminLoginForm">
+
+            <label for="adminUsername">Admin Username</label>
+
+            <input
+                type="text"
+                id="adminUsername"
+                placeholder="Enter admin username"
+                required
+            >
+
+            <label for="adminPassword">Admin Password</label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter admin password"
+                required
+            >
+
+            <button type="submit">Login as Admin</button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <a href="index.html" class="back-link">
+            ← Back to CampusFind
+        </a>
+
+    </div>
+
+    <script>
+
+        document.getElementById("adminLoginForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const username =
+                    document.getElementById("adminUsername").value.trim();
+
+                const password =
+                    document.getElementById("adminPassword").value;
+
+                const message =
+                    document.getElementById("message");
+
+                // DEMO ONLY - NOT SECURE
+                if (
+                    username === "admin" &&
+                    password === "admin123"
+                ) {
+
+                    sessionStorage.setItem(
+                        "campusAdminLoggedIn",
+                        "true"
+                    );
+
+                    message.style.color = "green";
+                    message.textContent = "Login successful!";
+
+                    window.location.href = "admin.html";
+
+                } else {
+
+                    message.style.color = "red";
+                    message.textContent =
+                        "Invalid username or password!";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

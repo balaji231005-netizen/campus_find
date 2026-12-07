@@ -1,0 +1,164 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Found Item - CampusFind</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- LOGIN PROTECTION -->
+    <script>
+        const loggedInUser = sessionStorage.getItem("campusLoggedInUser");
+
+        if (!loggedInUser) {
+            alert("Please login first to report a found item.");
+            window.location.replace("login.html");
+        } else {
+            try {
+                const user = JSON.parse(loggedInUser);
+
+                if (!user || !user.email) {
+                    sessionStorage.removeItem("campusLoggedInUser");
+                    alert("Please login again.");
+                    window.location.replace("login.html");
+                }
+            } catch (error) {
+                sessionStorage.removeItem("campusLoggedInUser");
+                alert("Your login session is invalid. Please login again.");
+                window.location.replace("login.html");
+            }
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <h1>CampusFind</h1>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#items">Find Items</a>
+        </div>
+
+    </nav>
+
+    <!-- FOUND ITEM FORM -->
+    <section class="form-section">
+
+        <h2>Report Your Found Item</h2>
+
+        <p>Provide the details of the item you found.</p>
+
+        <form id="foundForm">
+
+            <label>Item Name</label>
+
+            <input
+                type="text"
+                id="foundItemName"
+                placeholder="Enter item name"
+                required
+            >
+
+            <label>Category</label>
+
+            <select id="foundCategory" required>
+
+                <option value="">Select Category</option>
+                <option value="ID Card">ID Card</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Bag">Bag</option>
+                <option value="Water Bottle">Water Bottle</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+            <label>Description</label>
+
+            <textarea
+                id="foundDescription"
+                placeholder="Describe the item you found"
+                required
+            ></textarea>
+
+            <label>Found Location</label>
+
+            <select id="foundLocation" required>
+
+                <option value="">Select Location</option>
+                <option value="Library">Library</option>
+                <option value="Canteen">Canteen</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Playground">Playground</option>
+                <option value="Parking Area">Parking Area</option>
+
+            </select>
+
+            <label>Date Found</label>
+
+            <input
+                type="date"
+                id="foundDate"
+                required
+            >
+
+            <!-- IMAGE UPLOAD -->
+            <label>Upload Item Image</label>
+
+            <input
+                type="file"
+                id="foundImage"
+                accept="image/*"
+            >
+
+            <label>Contact Email</label>
+
+            <input
+                type="email"
+                id="foundEmail"
+                placeholder="Your registered email"
+                required
+            >
+
+            <button type="submit">
+                Submit Found Report
+            </button>
+
+        </form>
+
+        <p id="foundMessage"></p>
+
+    </section>
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- AUTOMATIC EMAIL FILL -->
+    <script>
+
+        const userData = sessionStorage.getItem("campusLoggedInUser");
+
+        if (userData) {
+
+            const user = JSON.parse(userData);
+
+            document.getElementById("foundEmail").value = user.email;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```

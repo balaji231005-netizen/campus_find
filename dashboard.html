@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - CampusFind</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263247;
+        }
+
+        header {
+            background: #243b80;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .welcome h1 {
+            margin-top: 0;
+            color: #243b80;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .summary-card h2 {
+            font-size: 30px;
+            margin: 0 0 8px;
+            color: #243b80;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: #667085;
+        }
+
+        .reports {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .item-card {
+            border: 1px solid #e0e5ef;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .item-card img {
+            width: 130px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e8eefc;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #667085;
+        }
+
+        .report-button {
+            display: inline-block;
+            background: #243b80;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #667085;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>CampusFind</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#items">Find Items</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <h1 id="welcomeName">Welcome!</h1>
+            <p id="studentEmail"></p>
+            <p>Manage and view the items you have reported.</p>
+
+            <a class="report-button" href="report-lost.html">
+                Report Lost Item
+            </a>
+
+            <a class="report-button" href="report-found.html">
+                Report Found Item
+            </a>
+        </section>
+
+        <section class="summary">
+
+            <div class="summary-card">
+                <h2 id="totalReports">0</h2>
+                <p>My Reports</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="lostCount">0</h2>
+                <p>Lost Items</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="foundCount">0</h2>
+                <p>Found Items</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="returnedCount">0</h2>
+                <p>Returned Items</p>
+            </div>
+
+        </section>
+
+        <section class="reports">
+
+            <h2>My Reported Items</h2>
+
+            <div id="myItems">
+                <p class="empty">Loading your reports...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CampusFind. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        // CHECK LOGIN SESSION
+
+        const userData = sessionStorage.getItem("campusLoggedInUser");
+
+        if (!userData) {
+
+            alert("Please login to view your dashboard.");
+
+            window.location.replace("login.html");
+
+        } else {
+
+            try {
+
+                const user = JSON.parse(userData);
+
+                if (!user || !user.email) {
+                    throw new Error("Invalid login session");
+                }
+
+                document.getElementById("welcomeName").textContent =
+                    "Welcome, " + user.name + "!";
+
+                document.getElementById("studentEmail").textContent =
+                    user.email;
+
+                // GET ALL CAMPUSFIND REPORTS
+
+                let allReports = [];
+
+                try {
+                    allReports = JSON.parse(
+                        localStorage.getItem("campusItems")
+                    ) || [];
+                } catch (error) {
+                    allReports = [];
+                }
+
+                // SHOW ONLY THIS STUDENT'S REPORTS
+
+                const myReports = allReports.filter(item =>
+                    (item.email || "").toLowerCase() ===
+                    user.email.toLowerCase()
+                );
+
+                // CALCULATE SUMMARY
+
+                const lost = myReports.filter(
+                    item => item.status === "Lost"
+                ).length;
+
+                const found = myReports.filter(
+                    item => item.status === "Found"
+                ).length;
+
+                const returned = myReports.filter(
+                    item => item.status === "Returned"
+                ).length;
+
+                document.getElementById("totalReports").textContent =
+                    myReports.length;
+
+                document.getElementById("lostCount").textContent = lost;
+
+                document.getElementById("foundCount").textContent = found;
+
+                document.getElementById("returnedCount").textContent =
+                    returned;
+
+                // DISPLAY REPORTS
+
+                const myItems = document.getElementById("myItems");
+
+                myItems.innerHTML = "";
+
+                if (myReports.length === 0) {
+
+                    myItems.innerHTML = `
+                        <div class="empty">
+                            <h3>No reports yet!</h3>
+                            <p>You have not reported any items.</p>
+                        </div>
+                    `;
+
+                } else {
+
+                    myReports.forEach(item => {
+
+                        const card = document.createElement("div");
+
+                        card.className = "item-card";
+
+                        const title = document.createElement("h3");
+                        title.textContent = item.itemName || "Unnamed Item";
+                        card.appendChild(title);
+
+                        if (item.image) {
+
+                            const image = document.createElement("img");
+                            image.src = item.image;
+                            image.alt = item.itemName || "Reported item";
+                            card.appendChild(image);
+
+                        }
+
+                        const category = document.createElement("p");
+                        category.textContent = "Category: " + (item.category || "Not specified");
+                        card.appendChild(category);
+
+                        const location = document.createElement("p");
+                        location.textContent = "Location: " + (item.location || "Not specified");
+                        card.appendChild(location);
+
+                        const date = document.createElement("p");
+                        date.textContent = "Date: " + (item.date || "Not specified");
+                        card.appendChild(date);
+
+                        const status = document.createElement("span");
+                        status.className = "status";
+                        status.textContent = "Status: " + (item.status || "Lost");
+                        card.appendChild(status);
+
+                        myItems.appendChild(card);
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                sessionStorage.removeItem("campusLoggedInUser");
+
+                alert("Your login session is invalid. Please login again.");
+
+                window.location.replace("login.html");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

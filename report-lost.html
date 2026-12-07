@@ -1,0 +1,142 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Lost Item - CampusFind</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- LOGIN PROTECTION -->
+    <script>
+        const loggedInUser = sessionStorage.getItem("campusLoggedInUser");
+
+        if (!loggedInUser) {
+            alert("Please login first to report a lost item.");
+            window.location.replace("login.html");
+        } else {
+            try {
+                const user = JSON.parse(loggedInUser);
+
+                if (!user || !user.email) {
+                    sessionStorage.removeItem("campusLoggedInUser");
+                    alert("Please login again.");
+                    window.location.replace("login.html");
+                }
+            } catch (error) {
+                sessionStorage.removeItem("campusLoggedInUser");
+                alert("Your login session is invalid. Please login again.");
+                window.location.replace("login.html");
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <h1>CampusFind</h1>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#items">Find Items</a>
+        </div>
+    </nav>
+
+    <!-- LOST ITEM FORM -->
+    <section class="form-section">
+
+        <h2>Report Your Lost Item</h2>
+        <p>Provide the details of your missing item.</p>
+
+        <form id="lostForm">
+
+            <label>Item Name</label>
+            <input
+                type="text"
+                id="itemName"
+                placeholder="Enter item name"
+                required
+            >
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option>ID Card</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>Bag</option>
+                <option>Water Bottle</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea
+                id="description"
+                placeholder="Describe your lost item"
+                required
+            ></textarea>
+
+            <label>Last Seen Location</label>
+            <select id="location" required>
+                <option value="">Select Location</option>
+                <option>Library</option>
+                <option>Canteen</option>
+                <option>Classroom</option>
+                <option>Laboratory</option>
+                <option>Playground</option>
+                <option>Parking Area</option>
+            </select>
+
+            <label>Date Lost</label>
+            <input
+                type="date"
+                id="lostDate"
+                required
+            >
+
+            <label>Upload Item Image</label>
+            <input
+                type="file"
+                id="itemImage"
+                accept="image/*"
+            >
+
+            <label>Contact Email</label>
+            <input
+                type="email"
+                id="contactEmail"
+                placeholder="Your registered email"
+                required
+            >
+
+            <button type="submit">
+                Submit Lost Report
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- AUTOMATIC EMAIL FILL -->
+    <script>
+        const userData = sessionStorage.getItem("campusLoggedInUser");
+
+        if (userData) {
+            const user = JSON.parse(userData);
+            document.getElementById("contactEmail").value = user.email;
+        }
+    </script>
+
+</body>
+</html>
+```

@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFind - Lost and Found</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ==============================
+           MODERN NAVIGATION BAR
+        ============================== */
+
+        header {
+            background: linear-gradient(120deg, #101d3a, #174ea6);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            min-height: 78px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo h2 {
+            color: white !important;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .logo h2::before {
+            content: "🔎 ";
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: #ffffff !important;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 11px 16px;
+            border-radius: 10px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255, 255, 255, 0.17);
+            transform: translateY(-2px);
+        }
+
+        .nav-links li a.active {
+            background: white;
+            color: #174ea6 !important;
+        }
+
+        #accountArea {
+            gap: 10px;
+            color: white;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        #accountArea button,
+        #accountArea a {
+            background: #ffffff;
+            color: #174ea6 !important;
+            border: none;
+            padding: 11px 19px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        #accountArea button:hover,
+        #accountArea a:hover {
+            background: #dceaff;
+            transform: translateY(-2px);
+        }
+
+        /* ==============================
+           HERO INFORMATION BOX
+        ============================== */
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-info-box {
+            width: 90%;
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 35px 30px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #ffffff, #e8f1ff);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 35px rgba(20, 60, 120, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-info-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(20, 60, 120, 0.22);
+        }
+
+        .hero-info-box h2 {
+            color: #174ea6;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .hero-info-box p {
+            color: #44546a;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .hero-highlights {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .hero-highlight {
+            background: white;
+            color: #174ea6;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(20, 60, 120, 0.10);
+        }
+
+        /* ==============================
+           RESPONSIVE NAVIGATION
+        ============================== */
+
+        @media (max-width: 850px) {
+            .navbar {
+                flex-direction: column;
+                padding: 18px 12px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 5px;
+            }
+
+            .nav-links li a {
+                padding: 9px 11px;
+                font-size: 13px;
+            }
+
+            .hero-info-box {
+                padding: 25px 18px;
+            }
+
+            .hero-info-box h2 {
+                font-size: 23px;
+            }
+
+            .hero-info-box p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MODERN NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <h2>CampusFind</h2>
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html" class="active">Home</a>
+                </li>
+
+                <li>
+                    <a href="#items">Find Items</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li id="dashboardLink" style="display:none;">
+                    <a href="dashboard.html">📊 Dashboard</a>
+                </li>
+
+                <li id="profileLink" style="display:none;">
+                    <a href="profile.html">👤 My Profile</a>
+                </li>
+
+                <li id="accountArea">
+                    <a href="login.html">Login</a>
+                </li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <h1>Welcome to CampusFind</h1>
+
+        <div class="hero-info-box">
+
+            <h2>🔍 Lost Something? Found Something?</h2>
+
+            <p>
+                Don't worry! CampusFind makes it easier for students
+                to reconnect with their lost belongings.
+                Report lost items, share found items, and help
+                your campus community find what matters.
+            </p>
+
+            <div class="hero-highlights">
+                <div class="hero-highlight">📱 Easy Reporting</div>
+                <div class="hero-highlight">🔎 Quick Search</div>
+                <div class="hero-highlight">🤝 Help Students</div>
+            </div>
+
+        </div>
+
+        <!-- SEARCH SECTION -->
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for lost or found items..."
+            >
+
+            <button type="button" onclick="searchItems()">
+                Search
+            </button>
+
+            <button type="button" onclick="clearSearch()">
+                Show All Items
+            </button>
+
+        </div>
+
+        <!-- ADVANCED FILTERS -->
+        <div class="filter-section">
+
+            <h3>Advanced Search Filters</h3>
+
+            <select id="categoryFilter" onchange="searchItems()">
+                <option value="">All Categories</option>
+            </select>
+
+            <select id="statusFilter" onchange="searchItems()">
+                <option value="">All Status</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
+
+            <select id="locationFilter" onchange="searchItems()">
+                <option value="">All Locations</option>
+            </select>
+
+        </div>
+
+        <!-- REPORT BUTTONS -->
+        <div class="report-buttons">
+
+            <a href="report-lost.html">
+                <button type="button">Report Lost Item</button>
+            </a>
+
+            <a href="report-found.html">
+                <button type="button">Report Found Item</button>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- RECENTLY REPORTED ITEMS -->
+    <section class="items-section" id="items">
+
+        <h2>Recently Reported Items</h2>
+
+        <div class="item-container" id="itemContainer">
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <h2>About CampusFind</h2>
+
+        <p>
+            CampusFind is a college Lost and Found platform.
+            Students can report lost items and found items.
+            It helps students connect and recover their belongings.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 CampusFind. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- LOGIN, DASHBOARD, PROFILE AND LOGOUT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const accountArea = document.getElementById("accountArea");
+            const dashboardLink = document.getElementById("dashboardLink");
+            const profileLink = document.getElementById("profileLink");
+
+            const loggedInUser =
+                sessionStorage.getItem("campusLoggedInUser");
+
+            if (loggedInUser) {
+
+                try {
+
+                    const user = JSON.parse(loggedInUser);
+
+                    if (!user || !user.email) {
+                        throw new Error("Invalid login session");
+                    }
+
+                    accountArea.innerHTML = "";
+
+                    dashboardLink.style.display = "list-item";
+                    profileLink.style.display = "list-item";
+
+                    const welcomeText = document.createElement("span");
+
+                    welcomeText.textContent =
+                        "Welcome, " + (user.name || "Student") + "!";
+
+                    const logoutButton = document.createElement("button");
+
+                    logoutButton.textContent = "Logout";
+                    logoutButton.type = "button";
+
+                    logoutButton.onclick = function () {
+
+                        sessionStorage.removeItem("campusLoggedInUser");
+
+                        alert("You have logged out successfully!");
+
+                        window.location.href = "login.html";
+
+                    };
+
+                    accountArea.appendChild(welcomeText);
+                    accountArea.appendChild(logoutButton);
+
+                } catch (error) {
+
+                    sessionStorage.removeItem("campusLoggedInUser");
+
+                    dashboardLink.style.display = "none";
+                    profileLink.style.display = "none";
+
+                    accountArea.innerHTML =
+                        '<a href="login.html">Login</a>';
+
+                }
+
+            } else {
+
+                dashboardLink.style.display = "none";
+                profileLink.style.display = "none";
+
+                accountArea.innerHTML =
+                    '<a href="login.html">Login</a>';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

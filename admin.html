@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind - Admin Dashboard</title>
+
+    <script>
+        if (sessionStorage.getItem("campusAdminLoggedIn") !== "true") {
+            window.location.replace("admin-login.html");
+        }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-buttons a,
+        .header-buttons button {
+            padding: 10px 17px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .home-btn {
+            background: white;
+            color: #1e40af;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 5px solid #2563eb;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .reports-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-top h2 {
+            font-size: 22px;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #adminSearch,
+        #statusFilter {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+        }
+
+        #adminSearch {
+            width: 280px;
+        }
+
+        #statusFilter {
+            min-width: 160px;
+            cursor: pointer;
+        }
+
+        #adminSearch:focus,
+        #statusFilter:focus {
+            border-color: #2563eb;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .item-photo {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+        }
+
+        .no-photo {
+            width: 65px;
+            height: 65px;
+            border-radius: 9px;
+            background: #e2e8f0;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .lost {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .found {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .returned {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .action-btn {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 6px;
+            margin: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .return-btn {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        /* Image preview popup */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .reports-section {
+                padding: 15px;
+            }
+
+            #adminSearch,
+            #statusFilter {
+                width: 100%;
+            }
+
+            .filter-controls {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CampusFind Admin</h2>
+
+    <div class="header-buttons">
+        <a href="index.html" class="home-btn">Home</a>
+        <button class="logout-btn" onclick="adminLogout()">Logout</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p>Manage all lost and found item reports.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Reports</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Lost Items</h3>
+            <p id="lostCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Found Items</h3>
+            <p id="foundCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Returned Items</h3>
+            <p id="returnedCount">0</p>
+        </div>
+    </div>
+
+    <div class="reports-section">
+
+        <div class="section-top">
+            <h2>Manage Reports</h2>
+
+            <div class="filter-controls">
+                <input
+                    type="text"
+                    id="adminSearch"
+                    placeholder="Search reports..."
+                    oninput="displayAdminReports()"
+                >
+
+                <select id="statusFilter" onchange="displayAdminReports()">
+                    <option value="All">All Items</option>
+                    <option value="Lost">Lost Items</option>
+                    <option value="Found">Found Items</option>
+                    <option value="Returned">Returned Items</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Photo</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage" class="empty-message" style="display:none;">
+            No reports found.
+        </p>
+
+    </div>
+</div>
+
+<!-- Full-size image preview -->
+<div class="image-modal" id="imageModal" onclick="closeImagePreview()">
+    <button class="close-modal" onclick="closeImagePreview()">&times;</button>
+    <img id="previewImage" src="" alt="Item preview">
+</div>
+
+<footer>
+    <p>© 2026 CampusFind | Admin Dashboard</p>
+</footer>
+
+<script>
+
+    function getAdminReports() {
+        return JSON.parse(localStorage.getItem("campusItems")) || [];
+    }
+
+    function saveAdminReports(reports) {
+        localStorage.setItem("campusItems", JSON.stringify(reports));
+    }
+
+    function escapeAdminHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    // Read the image saved with a report
+    function getItemImage(item) {
+        const possibleImage =
+            item.image ||
+            item.itemImage ||
+            item.imageData ||
+            item.photo ||
+            "";
+
+        // Accept only image data URLs or HTTPS image URLs
+        if (
+            typeof possibleImage === "string" &&
+            (
+                /^data:image\/(png|jpeg|jpg|gif|webp);base64,/i.test(possibleImage) ||
+                /^https:\/\//i.test(possibleImage)
+            )
+        ) {
+            return possibleImage;
+        }
+
+        return "";
+    }
+
+    function updateAdminStats() {
+        const reports = getAdminReports();
+
+        document.getElementById("totalCount").textContent = reports.length;
+
+        document.getElementById("lostCount").textContent =
+            reports.filter(item => item.status === "Lost").length;
+
+        document.getElementById("foundCount").textContent =
+            reports.filter(item => item.status === "Found").length;
+
+        document.getElementById("returnedCount").textContent =
+            reports.filter(item => item.status === "Returned").length;
+    }
+
+    function displayAdminReports() {
+
+        const reports = getAdminReports();
+
+        const searchText = document.getElementById("adminSearch")
+            .value.toLowerCase();
+
+        const selectedStatus = document.getElementById("statusFilter").value;
+
+        const tbody = document.getElementById("adminTableBody");
+        const emptyMessage = document.getElementById("emptyMessage");
+
+        tbody.innerHTML = "";
+
+        const filteredReports = reports
+            .map((item, index) => ({ item, index }))
+            .filter(({ item }) => {
+
+                const text = [
+                    item.itemName,
+                    item.category,
+                    item.location,
+                    item.status,
+                    item.email
+                ].join(" ").toLowerCase();
+
+                const matchesSearch = text.includes(searchText);
+
+                const matchesStatus =
+                    selectedStatus === "All" ||
+                    item.status === selectedStatus;
+
+                return matchesSearch && matchesStatus;
+            });
+
+        emptyMessage.style.display =
+            filteredReports.length === 0 ? "block" : "none";
+
+        filteredReports.forEach(({ item, index }) => {
+
+            let statusClass = "lost";
+
+            if (item.status === "Found") {
+                statusClass = "found";
+            } else if (item.status === "Returned") {
+                statusClass = "returned";
+            }
+
+            const image = getItemImage(item);
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${index + 1}</td>
+
+                <td>
+                    ${
+                        image
+                        ? `<img
+                            class="item-photo"
+                            src="${escapeAdminHTML(image)}"
+                            alt="Item photo"
+                            onclick="showImagePreview(this.src)"
+                            onerror="this.outerHTML='<div class=&quot;no-photo&quot;>Image unavailable</div>'"
+                        >`
+                        : `<div class="no-photo">No Photo</div>`
+                    }
+                </td>
+
+                <td>${escapeAdminHTML(item.itemName)}</td>
+                <td>${escapeAdminHTML(item.category)}</td>
+                <td>${escapeAdminHTML(item.location)}</td>
+
+                <td>
+                    <span class="status ${statusClass}">
+                        ${escapeAdminHTML(item.status)}
+                    </span>
+                </td>
+
+                <td>${escapeAdminHTML(item.email)}</td>
+
+                <td>
+                    <button class="action-btn view-btn"
+                        onclick="viewAdminItem(${index})">
+                        View
+                    </button>
+
+                    ${
+                        item.status !== "Returned"
+                        ? `<button class="action-btn return-btn"
+                            onclick="markAsReturned(${index})">
+                            Mark Returned
+                          </button>`
+                        : ""
+                    }
+
+                    <button class="action-btn delete-btn"
+                        onclick="deleteAdminItem(${index})">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+        });
+
+        updateAdminStats();
+    }
+
+    function showImagePreview(imageSource) {
+        document.getElementById("previewImage").src = imageSource;
+        document.getElementById("imageModal").style.display = "flex";
+    }
+
+    function closeImagePreview() {
+        document.getElementById("imageModal").style.display = "none";
+        document.getElementById("previewImage").src = "";
+    }
+
+    function viewAdminItem(index) {
+
+        const reports = getAdminReports();
+        const item = reports[index];
+
+        if (!item) return;
+
+        alert(
+            "ITEM DETAILS\n\n" +
+            "Name: " + (item.itemName || "") + "\n" +
+            "Category: " + (item.category || "") + "\n" +
+            "Description: " + (item.description || "") + "\n" +
+            "Location: " + (item.location || "") + "\n" +
+            "Date: " + (item.date || "") + "\n" +
+            "Email: " + (item.email || "") + "\n" +
+            "Status: " + (item.status || "")
+        );
+    }
+
+    function markAsReturned(index) {
+
+        const reports = getAdminReports();
+
+        if (!reports[index]) return;
+
+        const confirmReturn = confirm(
+            "Are you sure this item has been returned to its owner?"
+        );
+
+        if (!confirmReturn) return;
+
+        reports[index].status = "Returned";
+
+        saveAdminReports(reports);
+        displayAdminReports();
+
+        alert("Item successfully marked as Returned!");
+    }
+
+    function deleteAdminItem(index) {
+
+        const reports = getAdminReports();
+
+        if (!reports[index]) return;
+
+        const confirmDelete = confirm(
+            "Are you sure you want to delete this report?"
+        );
+
+        if (!confirmDelete) return;
+
+        reports.splice(index, 1);
+
+        saveAdminReports(reports);
+        displayAdminReports();
+
+        alert("Report deleted successfully!");
+    }
+
+    function adminLogout() {
+
+        const confirmLogout = confirm("Are you sure you want to logout?");
+
+        if (!confirmLogout) return;
+
+        sessionStorage.removeItem("campusAdminLoggedIn");
+
+        window.location.replace("admin-login.html");
+    }
+
+    displayAdminReports();
+
+</script>
+
+</body>
+</html>
